@@ -1,0 +1,210 @@
+@use 'sass:color';
+
+// importing local font for use in web app (downloaded from google fonts)
+@font-face {
+    font-family: "Griffy";
+    src: url("./../lib/fonts/Griffy-Regular.ttf");
+}
+
+$bg-color: #FFFFFF;
+$header-text-color:#b82308;
+$base-text-color:#545454;
+$greyed-text-color: #939393;
+$base-font-size:0.9rem;
+
+// -------------------------------------------- mixins
+@mixin apply-flex($direction:row, $main-align:start, $cross-align:start, $wrap:nowrap) {
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $main-align;
+    align-items: $cross-align;
+    flex-wrap: $wrap;
+}
+
+// -------------------------------------------- global styling
+.g-base {
+    margin: 0;
+    padding: 0;
+    background-color: $bg-color;
+    color:$base-text-color;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:$base-font-size;
+    // overall page layout with simple CSS grid of one column / one row
+    display:grid;
+    grid-gap: 0px;
+    grid-template-rows: auto;
+    grid-template-columns: auto;
+}
+
+.g-banner {
+    // banner header / social media horizontally layout
+    @include apply-flex(row, center, center, nowrap);
+
+    background-image: url("./../lib/images/space.jpg");
+    
+    min-height:220px;
+    padding: 0px 40px 0px 40px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    border-bottom-width: 5px;
+    border-bottom-style: solid;
+    border-color: $header-text-color;
+}
+
+.g-social-media {
+    //  prevent social media icons from wrapping when browser width decreased
+    flex-shrink: 0;
+    color:$bg-color;  
+}
+
+.g-header {
+    // add all extra pixels into .g-header
+    flex-grow: 1;
+}
+
+.g-title {
+    font-family: 'Griffy', cursive;
+    font-size:$base-font-size * 4;
+    line-height: $base-font-size * 4;
+    color:$bg-color;
+}
+
+.g-subtitle {
+    font-size:$base-font-size;
+    color:$bg-color;
+    letter-spacing: 5px;
+}
+
+// ----------------------------------------- intro section styling
+#p-content #s-intro {    
+    // horizontally layout the intro__content and intro__address
+    @include apply-flex(row, space-between, center, nowrap);
+
+    padding:20px;
+
+    .header {
+        color:$header-text-color;
+        font-size: $base-font-size * 2;
+        font-weight:bold;
+        margin-bottom:10px;
+    }
+
+    .address {
+        text-align: right;
+        font-size: $base-font-size * 1.25;
+        color: $greyed-text-color;
+        // prohibit from this flex item from decreasing width (avoid address getting carriage returns in dumb places)
+        flex-shrink:0;
+    }
+
+    .address-on-mobile {
+        display:none;
+        margin-bottom:20px;
+        text-align: center;
+        width:100%;
+        font-size: $base-font-size;
+        color: $greyed-text-color;     
+    }
+}
+
+// --------------------------------------- form section styling
+#p-content #s-form {
+    padding:30px;
+    background-color: #EDEDED;  
+    // form layout with CSS Grid
+    display:grid;
+    grid-row-gap:5px;
+
+    user-select: none;
+
+    .label {
+        margin-top:15px;
+        font-weight:bold;
+    }
+
+    .button {
+        margin-top:15px;
+        background-color: $header-text-color;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        padding: 10px 15px;
+        text-align: center;
+        width:min-content;
+        font-size: 14px;
+        text-decoration:none;
+
+        background-color: $greyed-text-color;
+    }
+
+    .textbox {
+        border-color: #cccccc;
+        border-radius: 5px;
+        border-style: solid;
+        border-width: 1px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) inset;
+        color: #555;
+        padding: 6px 12px;
+        max-width:300px;
+        font-size:16px;
+    }
+
+    .toppings {
+        // form layout with CSS grid
+        display: grid;
+        grid-column-gap: 10px;
+        grid-template-columns: 150px 150px;
+    }
+
+    .topping-items {
+        background-color: $bg-color;
+        padding:20px;
+        min-width:90px;
+        height:150px;
+        border-color: #cccccc;
+        border-radius: 10px;
+        border-style: solid;
+        border-width: 1px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) inset;
+
+        cursor: pointer;
+    }
+
+    .button-group {
+        @include apply-flex(row, start, center);
+    }
+
+    .feedback {
+        display:none;
+        padding-left:10px;
+        padding-top:10px;
+        font-weight:bold;
+    } 
+}
+
+// --------------------------------------- media queries
+@media screen and (max-width:700px) {
+
+    .g-social-media {
+        display:none;
+    }
+
+    .g-header {
+        text-align:center;
+    }
+
+    #p-content #s-intro {
+        @include apply-flex(column);
+    }
+
+    #p-content #s-intro .address {
+        display:none;
+    }
+
+    #p-content #s-intro .address-on-mobile {
+        display:block;
+    }
+
+}

@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Antonio's Online Pizzaria</title>
+        <link rel="stylesheet" href="./bundle.css">
+        <script defer src="bundle.js"></script>
+    </head>
+    <body class="g-base">
+        <header class="g-banner">
+            <div class="g-header">
+                <div class="g-title">Antonio's Online Pizzaria</div>
+                <div class="g-subtitle">If it's not Antonio's, it's rubbish!</div>
+            </div>
+
+            <div class="g-social-media">
+                <i class="fab fa-facebook-square fa-2x"></i>
+                <i class="fab fa-twitter-square fa-2x"></i>
+                <i class="fab fa-instagram fa-2x"></i>
+            </div>
+        </header>
+
+        <main id="p-content">
+            <aside id="s-intro">
+                <div class="address-on-mobile">
+                    <span>1234 Cheesy Drive | Tastyville, NS | 902-123-4567</span>
+                </div>
+                <div>
+                    <div class="header">Thanks for your order...</div>Enter your order below and click the submit button - like magic one of our excellent delivery personel will knock on your door with your hot, fresh pizza. Thanks for your business!
+                </div>
+                <div class="address">
+                    <div>Antonio's Pizzaria</div>
+                    <div>1234 Cheesy Drive</div>
+                    <div>Tastyville, NS</div>
+                    <div>902-123-4567</div>
+                </div>
+            </aside>
+
+            <div id="s-form">
+
+                <label class="label">Name:</label>
+                <input class="textbox" id="txtName" type="text" maxlength="50" />
+
+                <label class="label">Address:</label>
+                <input class="textbox" id="txtAddress" type="text" maxlength="100" />
+
+                <label class="label">City:</label>
+                <input class="textbox" id="txtCity" type="text" maxlength="50" />
+
+                <label class="label">Size:</label>
+                <div><input name="radSize" type="radio" checked="checked" value="large" />Large</div>
+                <div><input name="radSize" type="radio" value="medium" />Medium</div>
+                <div><input name="radSize" type="radio" value="small" />Small</div>
+
+
+                <label class="label">Possible Toppings / Selection:</label>
+                <div class="toppings">
+                    <div id="toppings" class="topping-items">
+                        <div>Pepperoni</div>
+                        <div>Bacon</div>
+                        <div>Peppers</div>
+                        <div>Pineapple</div>
+                        <div>Ham</div>
+                        <div>Tomatoes</div>
+                        <div>Olives</div>
+                        <div>Onions</div>
+                    </div>
+                    <div id="selections" class="topping-items">
+                    </div>
+                </div>
+
+                <label class="label">Delivery Notes:</label>
+                <div><input type="checkbox" value="Quicksand" />Quicksand</div>
+                <div><input type="checkbox" value="Large dog with rabies" />Large dog with rabies</div>
+                <div><input type="checkbox" value="Poison ivy" />Poison ivy</div>
+                <div><input type="checkbox" value="Moat with aligators" />Moat with aligators</div>
+                <div><input type="checkbox" value="Check All" />Check All</div>
+
+                <div class="button-group">
+                    <button id="btnSubmit" class="button">Submit</button>
+                    <div class="feedback">Order Received!</div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
